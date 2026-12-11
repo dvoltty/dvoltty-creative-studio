@@ -54,3 +54,37 @@
 @media(max-width:900px){.tech-showcase{grid-template-columns:1fr;gap:28px}.tech-copy p{max-width:620px}}
 @media(max-width:650px){.impact-strip{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-top:28px;padding-bottom:28px}.impact-divider{display:none}.impact-note{grid-column:1/-1;max-width:none}.moving-track{gap:22px}.moving-track span{font-size:9px}.tech-showcase{padding-top:65px;padding-bottom:65px}.tech-visual{border-radius:14px}.footer-contact{gap:8px}}
 @media(prefers-reduced-motion:reduce){.moving-track{animation:none}.tech-visual img{transition:none}}
+
+/* DVOLTTY technology-led redesign */
+.departments-section{padding-top:108px;padding-bottom:105px}
+.department-feature{display:grid;grid-template-columns:.85fr 1.15fr;gap:35px;align-items:center;background:linear-gradient(115deg,#071a43,#123f91);border-radius:24px;padding:48px 52px;color:#fff;overflow:hidden;position:relative;margin-bottom:20px}
+.department-feature:after{content:"";position:absolute;width:430px;height:430px;border:1px solid #ffffff18;border-radius:50%;right:-120px;top:-230px;pointer-events:none}
+.department-kicker{font-size:9px;letter-spacing:.2em;font-weight:800;color:#f2d477}
+.department-feature-copy h3{font:800 clamp(30px,4vw,48px)/1.08 var(--display);letter-spacing:-.05em;margin:17px 0;color:#fff}
+.department-feature-copy h3 em{font-style:normal;color:var(--yellow)}
+.department-feature-copy p{font-size:12px;line-height:1.9;color:#c8d5ee;max-width:410px;margin-bottom:25px}
+.department-feature-art{height:300px;position:relative;display:grid;place-items:center;isolation:isolate}
+.department-feature-art img{width:min(100%,430px);max-height:290px;object-fit:contain;filter:drop-shadow(0 24px 35px #020b2580);animation:deptImageFloat 7s ease-in-out infinite}
+.dept-orbit{position:absolute;border:1px solid #e8c66d50;border-radius:50%;width:330px;height:180px;transform:rotate(-25deg);z-index:-1}
+.dept-orbit-b{width:390px;height:230px;transform:rotate(32deg);border-color:#a9c7ff40}
+.dept-float{position:absolute;background:#fff;color:#10264f;padding:10px 13px;border-radius:7px;font-size:8px;letter-spacing:.13em;font-weight:900;box-shadow:0 12px 28px #020b2545;animation:deptChipFloat 5s ease-in-out infinite}
+.dept-float-one{top:22px;right:5%}.dept-float-two{bottom:35px;left:1%;animation-delay:-1.8s}.dept-float-three{bottom:12px;right:8%;animation-delay:-3s}
+.department-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.department-card{position:relative;min-height:215px;padding:25px 24px;background:#f7f9fd;border:1px solid #e8edf5;border-radius:13px;overflow:hidden;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.department-card:before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-75px;bottom:-95px;background:linear-gradient(135deg,#dce7ff,#f5e4ad);transition:transform .45s ease}
+.department-card:hover{transform:translateY(-8px);border-color:#d5b55f;box-shadow:0 18px 38px #0c245018}
+.department-card:hover:before{transform:scale(1.6)}
+.department-index{position:absolute;top:22px;right:23px;font:800 10px var(--display);letter-spacing:.12em;color:#9aa6bb}
+.department-symbol{width:43px;height:43px;border-radius:12px;background:#e9effc;color:#174fc2;display:grid;place-items:center;font-size:22px;margin-bottom:22px;position:relative;z-index:1}
+.department-card h3{font:800 17px var(--display);color:var(--navy);margin:0 0 8px;position:relative;z-index:1}
+.department-card p{font-size:12px;color:#65728a;margin:0 0 19px;position:relative;z-index:1}
+.department-tag{font-size:8px;letter-spacing:.13em;font-weight:800;color:#a27a24;position:relative;z-index:1}
+.department-bottomline{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:24px 3px 0;color:var(--navy)}
+.department-bottomline strong{font:800 15px var(--display)}
+.department-bottomline span{font-size:8px;letter-spacing:.17em;font-weight:900;color:#64728a}
+.department-bottomline b{color:#c59a38;padding:0 5px}
+@keyframes deptImageFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-15px) rotate(1.5deg)}}
+@keyframes deptChipFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@media(max-width:800px){.department-feature{grid-template-columns:1fr;padding:35px 30px;gap:12px}.department-feature-art{height:260px}.department-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.departments-section{padding-top:75px;padding-bottom:75px}.department-feature{padding:30px 22px;border-radius:17px}.department-feature-art{height:225px}.department-feature-art img{max-height:220px}.dept-orbit{width:250px;height:140px}.dept-orbit-b{width:290px;height:175px}.department-grid{grid-template-columns:1fr}.department-card{min-height:185px}.department-bottomline{align-items:flex-start;flex-direction:column}.department-bottomline span{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.department-feature-art img,.dept-float{animation:none!important}}
