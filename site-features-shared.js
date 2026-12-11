@@ -123,14 +123,14 @@
     const updateNotice = $("site-update-notice");
     let updateWorker = null, reloadAfterUpdate = false;
     const showUpdate = worker => {
-      if (!worker || !navigator.serviceWorker.controller) return;
-      updateWorker = worker; updateNotice.hidden = false;
+      updateWorker = worker || null;
+      updateNotice.hidden = false;
     };
     $("site-update-dismiss").addEventListener("click", () => { updateNotice.hidden = true; });
     $("site-update-now").addEventListener("click", () => {
-      if (!updateWorker) return;
       reloadAfterUpdate = true;
-      updateWorker.postMessage({ type: "SKIP_WAITING" });
+      if (updateWorker) updateWorker.postMessage({ type: "SKIP_WAITING" });
+      else window.location.reload();
     });
     if ("serviceWorker" in navigator && location.protocol === "https:") {
       navigator.serviceWorker.register("./sw.js", { scope: "./" }).then(registration => {
@@ -143,9 +143,19 @@
             if (worker.state === "installed" && navigator.serviceWorker.controller) checkWaiting();
           });
         });
+        let pageFingerprint = null;
+        const fingerprint = value => { let hash = 2166136261; for (let i = 0; i < value.length; i++) hash = Math.imul(hash ^ value.charCodeAt(i), 16777619); return (hash >>> 0).toString(16); };
         const checkForUpdates = () => {
-          if (document.visibilityState === "visible") registration.update().then(checkWaiting).catch(() => {});
+          if (document.visibilityState !== "visible") return;
+          registration.update().then(checkWaiting).catch(() => {});
+          fetch("./index.html?__site_update_check=" + Date.now(), { cache: "no-store" }).then(response => response.ok ? response.text() : "").then(content => {
+            if (!content) return;
+            const nextFingerprint = fingerprint(content);
+            if (pageFingerprint === null) pageFingerprint = nextFingerprint;
+            else if (nextFingerprint !== pageFingerprint) showUpdate(registration.waiting || null);
+          }).catch(() => {});
         };
+        checkForUpdates();
         window.setInterval(checkForUpdates, 5 * 60 * 1000);
         document.addEventListener("visibilitychange", () => {
           if (document.visibilityState === "visible") checkForUpdates();
