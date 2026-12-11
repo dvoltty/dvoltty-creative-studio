@@ -23,3 +23,12 @@
 #site-install-app svg{width:16px;height:16px;flex:none}
 #site-install-app[hidden]{display:none}
 @media(max-width:600px){#site-cookie-banner{left:10px;bottom:10px;width:calc(100vw - 20px);padding:16px;border-radius:15px}.site-cookie-actions button{flex:1}#site-cookie-settings{left:10px;bottom:10px}#site-install-app{right:10px;bottom:10px;padding:11px 13px}#site-cookie-banner.is-visible+#site-cookie-settings{display:none}}
+
+/* Shared brand visibility and page refresh control */
+header .brand>img,header .brand-logo>img,.admin-top .brand-logo-img{display:block;visibility:visible;opacity:1;object-fit:contain;flex:0 0 auto}
+.brand-mark-img{width:44px;height:44px;display:block;object-fit:contain;border-radius:12px;flex:0 0 auto;box-shadow:0 7px 18px rgba(0,0,0,.18)}
+#site-refresh-button{position:fixed;z-index:99979;right:18px;bottom:78px;width:42px;height:42px;border:1px solid #dce3ed;border-radius:50%;background:#fff;color:#24334b;display:grid;place-items:center;box-shadow:0 8px 24px #07162d25;cursor:pointer}
+#site-refresh-button svg{width:19px;height:19px;display:block}
+#site-refresh-button:focus-visible{outline:3px solid #7db5ff;outline-offset:3px}
+#site-refresh-button:disabled{opacity:.65;cursor:wait}
+@media(max-width:600px){#site-refresh-button{right:10px;bottom:70px;width:40px;height:40px}}
