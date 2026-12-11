@@ -3,7 +3,8 @@
 <meta name="theme-color" content="#071a43"><meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css"><title>Studio Admin | DVOLTTY</title></head>
+<link rel="stylesheet" href="styles.css"><title>Studio Admin | DVOLTTY</title><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#142b70"><link rel="icon" type="image/svg+xml" href="./app-icon.svg"><link rel="apple-touch-icon" href="./app-icon.svg"><link rel="stylesheet" href="./site-features.css">
+</head>
 <body class="admin-shell"><div class="admin-top"><strong>DVOLTTY / STUDIO ADMIN</strong><a href="index.html">← View website</a></div>
 <main class="admin-wrap">
 <div class="notice"><b>Important hosting limitation:</b> this is a browser-local management demo for GitHub Pages. It stores projects and follow-up records in this browser only. The public enquiry form sends customers to WhatsApp; it does not send submissions into this dashboard. The demo passcode is visible in the source and is NOT secure authentication. Connect a secure backend before using this for private customer data or multi-device administration.</div>
@@ -50,4 +51,5 @@ $("#projectForm").onsubmit=async e=>{e.preventDefault();const f=e.target,d=new F
 $("#noteForm").onsubmit=e=>{e.preventDefault();const d=new FormData(e.target),a=get("dvolttyNotes");a.unshift({id:uid(),customer:d.get("customer"),phone:d.get("phone"),service:d.get("service"),status:d.get("status"),note:d.get("note"),createdAt:new Date().toISOString()});put("dvolttyNotes",a);e.target.reset();render()};
 $("#exportData").onclick=()=>{const blob=new Blob([JSON.stringify({projects:get("dvolttyProjects"),notes:get("dvolttyNotes")},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="dvoltty-admin-backup.json";a.click();URL.revokeObjectURL(a.href)};
 $("#importData").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const d=JSON.parse(await file.text());if(!Array.isArray(d.projects)||!Array.isArray(d.notes))throw Error();put("dvolttyProjects",d.projects);put("dvolttyNotes",d.notes);render();alert("Backup restored.")}catch{alert("That backup file is not valid.")}e.target.value=""};
-</script></body></html>
+</script><script src="./site-features.js" defer></script>
+</body></html>
