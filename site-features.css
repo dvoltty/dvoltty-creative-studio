@@ -32,3 +32,5 @@ header .brand>img,header .brand-logo>img,.admin-top .brand-logo-img{display:bloc
 #site-refresh-button:focus-visible{outline:3px solid #7db5ff;outline-offset:3px}
 #site-refresh-button:disabled{opacity:.65;cursor:wait}
 @media(max-width:600px){#site-refresh-button{right:10px;bottom:70px;width:40px;height:40px}}
+
+.admin-brand{display:flex;align-items:center;gap:10px}.admin-brand .brand-logo-img{width:34px;height:34px;object-fit:contain;display:block}
