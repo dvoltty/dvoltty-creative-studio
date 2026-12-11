@@ -33,6 +33,12 @@
     document.body.insertAdjacentHTML("beforeend",ui);
     const $=id=>document.getElementById(id);
     const banner=$("site-cookie-banner"),modal=$("site-cookie-modal"),install=$("site-install-app");
+    const refresh=document.createElement("button");
+    refresh.type="button";refresh.id="site-refresh-button";refresh.setAttribute("aria-label","Refresh this page");refresh.title="Refresh this page";
+    refresh.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.7-2L20 12M4 12l2.7 5a7 7 0 0 0 11.7-2"/></svg>';
+    document.body.appendChild(refresh);
+    refresh.addEventListener("click",()=>{refresh.disabled=true;refresh.setAttribute("aria-label","Refreshing page");window.location.reload();});
+
     const existing=readConsent();
     if(!existing)banner.classList.add("is-visible");
     const openSettings=()=>{const c=readConsent()||{};$("site-cookie-analytics").checked=!!c.analytics;$("site-cookie-marketing").checked=!!c.marketing;modal.hidden=false;};
