@@ -93,7 +93,7 @@
         ["Can I request changes to delivered work?", "Revision terms depend on the agreed project scope. Confirm the revision process and any additional charges before approving the project."],
         ["How do I contact the team?", "Use the contact details displayed on this website and include a clear description of the service you are enquiring about."]
       ]
-    }
+    },
     "blueoncetv-": {
       title: "BLUEONCETV — FAQs",
       intro: "Answers about advertising, media, entertainment and creative services.",
