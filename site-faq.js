@@ -94,6 +94,18 @@
         ["How do I contact the team?", "Use the contact details displayed on this website and include a clear description of the service you are enquiring about."]
       ]
     }
+    "blueoncetv-": {
+      title: "BLUEONCETV — FAQs",
+      intro: "Answers about advertising, media, entertainment and creative services.",
+      items: [
+        ["What is BLUEONCETV?", "BLUEONCETV is a Nigerian digital media and creative platform covering entertainment, entrepreneurship, sports, relationships and lifestyle, alongside advertising and brand-promotion services."],
+        ["What services can I book?", "Services include advertising and brand promotions, graphics design and branding, video editing and production, content creation, social media management, entertainment and music promotions, business promotions, website design, event publicity and media relations."],
+        ["How do I advertise my business?", "Contact BLUEONCETV with your business name, product or service, target audience, campaign goal, preferred dates and the content you want promoted. The team can then confirm the available promotion options and price."],
+        ["How do I submit content or a promotion request?", "Send the content or campaign brief through the contact option on the website or WhatsApp. Make sure you own the content or have permission to share it."],
+        ["How much do promotions and creative services cost?", "Pricing depends on the service, campaign duration, audience requirements and deliverables. Request and confirm a quote before payment or publication."],
+        ["How can I join or follow BLUEONCETV?", "Use the join or follow links shown on the website. For WhatsApp enquiries, contact +234 915 285 8372."]
+      ]
+    },
   };
   const entry = data[path] || null;
   const isStudio = location.hostname === "dvoltty.github.io" && path === "dvoltty-creative-studio";
