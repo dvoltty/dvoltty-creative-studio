@@ -1,7 +1,9 @@
 (function(){
-  const CONSENT_KEY="site_cookie_consent_v1";
-  const readConsent=()=>{try{const m=document.cookie.match(/(?:^|; )site_cookie_consent_v1=([^;]+)/);if(m)return JSON.parse(decodeURIComponent(m[1]));const v=localStorage.getItem(CONSENT_KEY);return v?JSON.parse(v):null;}catch(e){return null;}};
-  const saveConsent=value=>{const packed=encodeURIComponent(JSON.stringify({...value,updatedAt:new Date().toISOString()}));try{document.cookie="site_cookie_consent_v1="+packed+"; Max-Age="+(180*24*60*60)+"; Path=/; SameSite=Lax; Secure";}catch(e){}try{localStorage.setItem(CONSENT_KEY,packed);}catch(e){}};
+  const SITE_KEY=(location.pathname.split("/").filter(Boolean)[0]||location.host).replace(/[^a-z0-9_-]/gi,"_");
+  const CONSENT_KEY="site_cookie_consent_v1_"+SITE_KEY;
+  const CONSENT_COOKIE=CONSENT_KEY;
+  const readConsent=()=>{try{const m=document.cookie.match(new RegExp("(?:^|; )"+CONSENT_COOKIE+"=([^;]+)"));if(m)return JSON.parse(decodeURIComponent(m[1]));const v=localStorage.getItem(CONSENT_KEY);return v?JSON.parse(v):null;}catch(e){return null;}};
+  const saveConsent=value=>{const packed=encodeURIComponent(JSON.stringify({...value,updatedAt:new Date().toISOString()}));try{const cookiePath="/"+(location.pathname.split("/").filter(Boolean)[0]||"")+(location.pathname.split("/").filter(Boolean).length?"/":"");document.cookie=CONSENT_COOKIE+"="+packed+"; Max-Age="+(180*24*60*60)+"; Path="+cookiePath+"; SameSite=Lax; Secure";}catch(e){}try{localStorage.setItem(CONSENT_KEY,packed);}catch(e){}};
   const ui=`
     <section id="site-cookie-banner" role="dialog" aria-label="Cookie preferences" aria-live="polite">
       <h2>We use cookies</h2>
